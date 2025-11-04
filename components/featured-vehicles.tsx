@@ -53,7 +53,7 @@ const featuredVehicles = [
     km: "18.000",
     fuel: "Diesel",
     transmission: "Automático",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/land-rover.jpeg",
     isNew: false,
   },
   {
@@ -64,7 +64,7 @@ const featuredVehicles = [
     km: "8.000",
     fuel: "Híbrido",
     transmission: "Automático",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/volvo-xc60.jpeg",
     isNew: true,
   },
   {
@@ -75,7 +75,7 @@ const featuredVehicles = [
     km: "22.000",
     fuel: "Gasolina",
     transmission: "Automático",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/bmw-x3.jpeg",
     isNew: false,
   },
 ]
