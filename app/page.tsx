@@ -11,6 +11,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { SearchSection } from "@/components/search-section"
 import { PremiumShowcase } from "@/components/premium-showcase"
+import CarNews from "@/components/car-news"
 
 export default function Home() {
   const heroRef = useRef(null)
@@ -356,9 +357,9 @@ export default function Home() {
                   </p>
                   <div className="space-y-4">
                     {[
-                      { icon: Phone, text: "+55 (XX) XXXXX-XXXX" },
+                      { icon: Phone, text: "+55 (32) 98765-4321" },
                       { icon: Mail, text: "contato@gbconsulting.com.br" },
-                      { icon: MapPin, text: "Av. Exemplo, 1234 - Cidade, Estado" },
+                      { icon: MapPin, text: "Av. Brasil, 1234 - Juiz de Fora, Minas Gerais" },
                     ].map((contact, index) => (
                       <motion.div
                         key={index}

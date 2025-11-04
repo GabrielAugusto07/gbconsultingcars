@@ -6,6 +6,7 @@ import { Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import CarNews from "@/components/car-news"
 
 export function SearchSection() {
   const [searchData, setSearchData] = useState({
@@ -26,6 +27,10 @@ export function SearchSection() {
     <section className="py-12 bg-white border-b">
       <div className="container">
         <div className="bg-gray-50 rounded-2xl p-6 md:p-8">
+          <div className="mb-6">
+            <CarNews />
+          </div>
+
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-slate-900 mb-2">Encontre seu veículo ideal</h2>
             <p className="text-gray-600">Use os filtros abaixo para encontrar exatamente o que você procura</p>
