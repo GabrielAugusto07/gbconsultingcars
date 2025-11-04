@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/hooks/use-toast"
+import CepInput from "./cep-input"
 
 interface VehicleContactFormProps {
   vehicleId: string
@@ -16,6 +17,7 @@ interface VehicleContactFormProps {
 
 export function VehicleContactForm({ vehicleId, vehicleTitle }: VehicleContactFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formKey, setFormKey] = useState(0)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -33,6 +35,8 @@ export function VehicleContactForm({ vehicleId, vehicleTitle }: VehicleContactFo
 
     // Limpar o formulário
     e.currentTarget.reset()
+    // Remontar subcomponentes controlados (ex: CepInput) para limpar estados internos
+    setFormKey((k) => k + 1)
   }
 
   return (
@@ -57,6 +61,11 @@ export function VehicleContactForm({ vehicleId, vehicleTitle }: VehicleContactFo
         <div className="grid gap-2">
           <Label htmlFor="phone">Telefone</Label>
           <Input id="phone" name="phone" type="tel" required />
+        </div>
+
+        {/* CEP / Endereço */}
+        <div key={formKey}>
+          <CepInput />
         </div>
 
         <div className="grid gap-2">

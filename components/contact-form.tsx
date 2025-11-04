@@ -8,9 +8,13 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/hooks/use-toast"
+import CepInput from "./cep-input"
+import FipeLookup from "./fipe-lookup"
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formKey, setFormKey] = useState(0)
+  const [fipePrice, setFipePrice] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -28,6 +32,8 @@ export function ContactForm() {
 
     // Limpar o formulário
     e.currentTarget.reset()
+    // Remontar subcomponentes controlados (ex: CepInput) para limpar estados internos
+    setFormKey((k) => k + 1)
   }
 
   return (
@@ -50,6 +56,16 @@ export function ContactForm() {
       <div className="grid gap-2">
         <Label htmlFor="subject">Assunto</Label>
         <Input id="subject" name="subject" required />
+      </div>
+
+      {/* CEP / Endereço */}
+      <div key={formKey}>
+        <CepInput />
+
+        {/* FIPE lookup: marca / modelo / ano */}
+        <div className="mt-4">
+          <FipeLookup onPriceChange={(p) => setFipePrice(p)} />
+        </div>
       </div>
 
       <div className="grid gap-2">

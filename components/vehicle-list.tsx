@@ -117,20 +117,23 @@ export function VehicleList() {
           >
             <div className="relative">
               <div className="aspect-[4/3] overflow-hidden">
+                {/* Prefer `image` (legacy/fake entries), otherwise use first from `images` array from vehiclesData */}
                 <img
-                  src={vehicle.image || "/placeholder.svg"}
+                  src={
+                    (vehicle as any).image ?? ((vehicle as any).images && (vehicle as any).images[0]) ?? "/placeholder.svg"
+                  }
                   alt={vehicle.title}
                   className="h-full w-full object-cover transition-transform group-hover:scale-105"
                 />
               </div>
-              {vehicle.isNew && (
+              {((vehicle as any).isNew) && (
                 <div className="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
                   Novo
                 </div>
               )}
-              {vehicle.highlight && !vehicle.isNew && (
+              {(vehicle as any).highlight && !(vehicle as any).isNew && (
                 <div className="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                  {vehicle.highlight}
+                  {(vehicle as any).highlight}
                 </div>
               )}
               <div className="absolute top-4 right-4 flex gap-2">

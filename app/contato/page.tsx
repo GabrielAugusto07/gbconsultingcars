@@ -21,7 +21,7 @@ export default function ContatoPage() {
               <div className="space-y-4 text-gray-500 dark:text-gray-400">
                 <div className="flex items-center gap-2">
                   <Phone className="h-5 w-5" />
-                  <span>+55 (XX) XXXXX-XXXX</span>
+                  <span>+55 (32) 98765-4321</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="h-5 w-5" />
@@ -33,7 +33,7 @@ export default function ContatoPage() {
                 </div>
                 <div className="flex items-start gap-2">
                   <MapPin className="h-5 w-5 mt-1" />
-                  <span>Av. Exemplo, 1234 - Bairro, Cidade - Estado, CEP: 00000-000</span>
+                  <span>Av. Brasil, 1234 - Centro, Juiz de Fora - Minas Gerais, CEP: 36020-110</span>
                 </div>
               </div>
             </div>
